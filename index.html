@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lesson 52 Study Guide</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+    /* Add this right at the top of the style section */        
+    html {            
+        font-size: 20px; /* Standard is usually 16px. Increasing this scales everything up. */        
+    }
+        :root {
+            /* Eye-Strain Reduction Palette (Sage & Sand) */
+            --bg-body: #F7F5F0;       /* Warm Rice Paper - Low Glare */
+            --text-main: #374151;     /* Charcoal - Softer than black */
+            --text-muted: #6B7280;    /* Cool Grey */
+            
+            --primary: #4A6fa5;       /* Calming Blue-Grey */
+            --primary-soft: #D4E3E8;  /* Very pale blue-grey for highlights */
+            
+            --accent-green: #608B78;  /* Muted Sage Green */
+            --accent-warm: #EFEAD8;   /* Darker Sand for grammar boxes */
+            
+            --card-bg: #FFFFFF;
+            --border-color: #E5E7EB;
+
+            --radius: 12px;
+            --shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+            --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+            line-height: 1.7; /* Increased line height for readability */
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+
+        /* --- Typography --- */
+        h1 {
+            color: var(--primary);
+            font-size: 2.8rem;
+            margin: 0 0 10px 0;
+            font-weight: 800;
+            text-align: center;
+            letter-spacing: -0.03em;
+        }
+
+        p.subtitle {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            margin-bottom: 50px;
+        }
+
+        h2 {
+            color: var(--accent-green);
+            font-size: 1.6rem;
+            margin-top: 70px;
+            margin-bottom: 25px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        h2::before {
+            content: '';
+            display: block;
+            width: 8px;
+            height: 24px;
+            background-color: var(--primary);
+            border-radius: 4px;
+        }
+
+        /* --- Components --- */
+        
+        /* Audio Player */
+        .audio-wrapper {
+            background: var(--card-bg);
+            padding: 20px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            margin-bottom: 50px;
+            text-align: center;
+            border: 1px solid var(--border-color);
+        }
+        .audio-label {
+            display: block; margin-bottom: 12px; color: var(--text-muted);
+            font-weight: 700; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1.5px;
+        }
+        .audio-frame { width: 100%; height: 60px; border: none; overflow: hidden; }
+
+        /* Vocab Badges */
+        .vocab-container { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 30px; margin-top: 40px; }
+        .vocab-badge {
+            background-color: var(--primary-soft); 
+            color: #2c4a63; 
+            padding: 6px 14px;
+            border-radius: 6px; 
+            font-weight: bold; 
+            font-size: 0.95rem;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+
+        /* Grammar Box */
+        .grammar-box {
+            background-color: var(--accent-warm);
+            border-left: 5px solid var(--accent-green);
+            padding: 25px;
+            border-radius: 8px;
+            margin-bottom: 35px;
+            margin-top: 40px;
+            color: #5d5d55;
+        }
+        .grammar-box strong { color: #3a3a35; font-weight: 800; }
+        .grammar-table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+        .grammar-table td { padding: 8px; border-bottom: 1px solid rgba(0,0,0,0.05); }
+        .grammar-table tr:last-child td { border-bottom: none; }
+
+        /* Q&A Cards */
+        .card {
+            background: var(--card-bg); 
+            border-radius: var(--radius); 
+            margin-bottom: 15px;
+            box-shadow: var(--shadow); 
+            border: 1px solid transparent;
+            cursor: pointer; 
+            overflow: hidden;
+            transition: var(--transition);
+        }
+        .card:hover {
+            transform: translateY(-2px); 
+            box-shadow: 0 10px 25px -5px rgba(0,0,0,0.06); 
+            border-color: var(--primary-soft);
+        }
+        .question-header {
+            padding: 22px 28px; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center;
+            font-weight: 700; 
+            color: var(--text-main); 
+            font-size: 1.05rem;
+            line-height: 1.4;
+        }
+        .answer-body {
+            max-height: 0; 
+            overflow: hidden; 
+            transition: max-height 0.4s ease-out; 
+            background-color: #fafafa;
+        }
+        .card.active .answer-body { 
+            max-height: 500px; 
+            transition: max-height 0.5s ease-in; 
+            border-top: 1px solid var(--border-color);
+        }
+        .answer-content {
+            padding: 22px 28px; 
+            color: var(--text-main); 
+            font-size: 1rem;
+        }
+        .highlight-answer {
+            color: var(--accent-green); 
+            font-weight: 700; 
+            background-color: #eaf4f0;
+            padding: 2px 6px; 
+            border-radius: 4px;
+        }
+
+        /* Revision List Box */
+        .revision-box {
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+            margin-bottom: 30px;
+        }
+        .revision-list {
+            margin: 0;
+            padding-left: 20px;
+            list-style-type: decimal;
+        }
+        .revision-list li {
+            margin-bottom: 18px;
+            padding-left: 10px;
+            color: var(--text-main);
+            font-weight: 600;
+        }
+
+        /* Icons */
+        .icon-toggle { 
+            width: 24px; height: 24px; 
+            background: var(--primary-soft); 
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            flex-shrink: 0; margin-left: 15px;
+            transition: background 0.3s;
+        }
+        .icon-toggle::before {
+            content: '+'; color: #2c4a63; font-weight: 700; font-size: 18px; transition: transform 0.3s;
+        }
+        .card.active .icon-toggle { background: var(--accent-green); }
+        .card.active .icon-toggle::before { content: '−'; color: white; transform: rotate(180deg); }
+
+        footer { 
+            margin-top: 80px; text-align: center; color: var(--text-muted); 
+            font-size: 0.9rem; padding-bottom: 40px; border-top: 1px solid #e5e7eb; padding-top: 30px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>Lesson 52</h1>
+        <p class="subtitle">Vocabulary & Interactive Exercises</p>
+    </header>
+
+    <!-- AUDIO SECTION -->
+    <div class="audio-wrapper">
+        <span class="audio-label">🎧 Play Lesson Audio</span>
+        <iframe class="audio-frame" src="https://drive.google.com/file/d/1QDhnjxDD4JzEuvr5SC3TOobtoY0BWMrs/preview"></iframe>
+    </div>
+
+    <!-- SECTION: CAT / DOG / RESULT / LUCKY -->
+    <div class="vocab-container">
+        <div class="vocab-badge">cat</div>
+        <div class="vocab-badge">dog</div>
+        <div class="vocab-badge">result</div>
+        <div class="vocab-badge">lucky</div>
+    </div>
+
+    <div class="card">
+        <div class="question-header">
+            Which do you prefer: cats or dogs?
+            <div class="icon-toggle"></div>
+        </div>
+        <div class="answer-body">
+            <div class="answer-content">
+                I prefer <span class="highlight-answer">...</span>.
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="question-header">
+            What is often the result of putting a cat and a dog together?
+            <div class="icon-toggle"></div>
+        </div>
+        <div class="answer-body">
+            <div class="answer-content">
+                The result of putting a cat and a dog together is often <span class="highlight-answer">a lot of noise</span>.
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="question-header">
+            Do people in your country think it’s lucky to see a black cat?
+            <div class="icon-toggle"></div>
+        </div>
+        <div class="answer-body">
+            <div class="answer-content">
+                Yes, people in my country think it’s lucky to see a black cat. <br>
+                <em>(or: No, people in my country don’t think it’s lucky to see a black cat; they think it’s unlucky)</em>.
+            </div>
+        </div>
+    </div>
+
+    <!-- SECTION: DESTROY / DOCUMENT -->
+    <div class="vocab-container">
+        <div class="vocab-badge">destroy</div>
+        <div class="vocab-badge">document</div>
+    </div>
+
+    <div class="card">
+        <div class="question-header">
+            Do you ever destroy documents that you receive from your bank?
+            <div class="icon-toggle"></div>
+        </div>
+        <div class="answer-body">
+            <div class="answer-content">
+                Yes, <span class="highlight-answer">I sometimes destroy documents</span> that I receive from my bank. <br>
+                <em>(or: No, I never destroy documents that I receive from my bank)</em>.
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="question-header">
+            Can a fire destroy a building?
+            <div class="icon-toggle"></div>
+        </div>
+        <div class="answer-body">
+            <div class="answer-content">
+                Yes, <span class="highlight-answer">a fire can destroy a building</span>.
+            </div>
+        </div>
+    </div>
+
+    <!-- SECTION: BEEN / SCOTLAND -->
+    <div class="vocab-container">
+        <div class="vocab-badge">been</div>
+        <div class="vocab-badge">Scotland</div>
+    </div>
+
+    <div class="grammar-box">
+        <p>The past participle of the verb <strong>"to be"</strong> is <strong>"been"</strong>.</p>
+    </div>
+
+    <div class="card">
+        <div class="question-header">
+            What’s the past participle of the verb “to be”?
+            <div class="icon-toggle"></div>
+        </div>
+        <div class="answer-body">
+            <div class="answer-content">
+                The past participle of the verb “to be” is <span class="highlight-answer">“been”</span>.
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="question-header">
+            Have you been to the cinema this week?
+            <div class="icon-toggle"></div>
+        </div>
+        <div class="answer-body">
+            <div class="answer-content">
+                Yes, <span class="highlight-answer">I’ve been to the cinema</span> this week. <br>
+                <em>(or: No, I haven’t been to the cinema this week)</em>.
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="question-header">
+            Have you ever been to Scotland?
+            <div class="icon-toggle"></div>
+        </div>
+        <div class="answer-body">
+            <div class="answer-content">
+                Yes, <span class="highlight-answer">I’ve been to Scotland</span>. <br>
+                <em>(or: No, I’ve never been to Scotland)</em>.
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="question-header">
+            Have you been to see the film ...?
+            <div class="icon-toggle"></div>
+        </div>
+        <div class="answer-body">
+            <div class="answer-content">
+                Yes, <span class="highlight-answer">I’ve been to see the film ...</span>. <br>
+                <em>(or: No, I haven’t been to see the film ...)</em>.
+            </div>
+        </div>
+    </div>
+
+    <!-- SECTION: CRIME / GUILTY / INNOCENT / AGAINST THE LAW -->
+    <div class="vocab-container">
+        <div class="vocab-badge">crime</div>
+        <div class="vocab-badge">guilty</div>
+        <div class="vocab-badge">innocent</div>
+        <div class="vocab-badge">against the law</div>
+    </div>
+
+    <div class="grammar-box">
+        <p>A <strong>crime</strong> is an action which is <strong>against the law</strong>.</p>
+    </div>
+
+    <div class="card">
+        <div class="question-header">
+            What's a crime?
+            <div class="icon-toggle"></div>
+        </div>
+        <div class="answer-body">
+            <div class="answer-content">
+                A crime is <span class="highlight-answer">an action which is against the law</span>.
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="question-header">
+            If I take something from a shop without paying, am I guilty of a crime?
+            <div class="icon-toggle"></div>
+        </div>
+        <div class="answer-body">
+            <div class="answer-content">
+                Yes, if you take something from a shop without paying, <span class="highlight-answer">you’re guilty of a crime</span>.
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="question-header">
+            What’s the opposite of “guilty”?
+            <div class="icon-toggle"></div>
+        </div>
+        <div class="answer-body">
+            <div class="answer-content">
+                The opposite of “guilty” is <span class="highlight-answer">“innocent”</span>.
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="question-header">
+            Do you always feel guilty when you do something wrong?
+            <div class="icon-toggle"></div>
+        </div>
+        <div class="answer-body">
+            <div class="answer-content">
+                Yes, I always feel guilty when I do something wrong. <br>
+                <em>(or: No, I don’t always feel guilty when I do something wrong)</em>.
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="question-header">
+            Is there very much crime in the town where you live?
+            <div class="icon-toggle"></div>
+        </div>
+        <div class="answer-body">
+            <div class="answer-content">
+                Yes, <span class="highlight-answer">there’s a lot of crime</span> in the town where I live. <br>
+                <em>(or: No, there isn’t very much crime in the town where I live)</em>.
+            </div>
+        </div>
+    </div>
+
+    <!-- SECTION: PRESENT PERFECT -->
+    <h2>Present perfect</h2>
+
+    <div class="grammar-box">
+        <p>We form the present perfect with the verb <strong>“have”</strong> and the past participle. For example, we say <strong>“I have arrived”</strong> or <strong>“She has written”</strong>.</p>
+        <p>The present perfect has three common uses:</p>
+        <p>1) We use it to talk about our <strong>experiences</strong>. For example, “I have eaten Chinese food” means I have the experience of eating Chinese food.</p>
+        <p>2) We also use it to talk about the <strong>duration</strong> of an action up to now. “I have lived here for three years” means I live here now and I started living here three years ago.</p>
+        <p>3) We can use it to talk about the <strong>result now</strong> of a past action. “I have eaten too much” means that I feel bad now.</p>
+    </div>
+
+    <div class="card">
+        <div class="question-header">
+            Do we use the present perfect to talk about our experiences?
+            <div class="icon-toggle"></div>
+        </div>
+        <div class="answer-body">
+            <div class="answer-content">
+                Yes, <span class="highlight-answer">we use the present perfect to talk about our experiences</span>.
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="question-header">
+            Have you eaten Spanish food?
+            <div class="icon-toggle"></div>
+        </div>
+        <div class="answer-body">
+            <div class="answer-content">
+                Yes, <span class="highlight-answer">I have eaten Spanish food</span>. <br>
+                <em>(or: No, I haven’t eaten Spanish food)</em>.
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="question-header">
+            Have you visited Paris?
+            <div class="icon-toggle"></div>
+        </div>
+        <div class="answer-body">
+            <div class="answer-content">
+                Yes, <span class="highlight-answer">I have visited Paris</span>. <br>
+                <em>(or: No, I haven’t visited Paris)</em>.
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="question-header">
+            Have you ever worked on a farm?
+            <div class="icon-toggle"></div>
+        </div>
+        <div class="answer-body">
+            <div class="answer-content">
+                Yes, <span class="highlight-answer">I have worked on a farm</span>. <br>
+                <em>(or: No, I have never worked on a farm)</em>.
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="question-header">
+            Do we also use the present perfect to talk about the duration of an action up to now?
+            <div class="icon-toggle"></div>
+        </div>
+        <div class="answer-body">
+            <div class="answer-content">
+                Yes, we also use the present perfect to talk about <span class="highlight-answer">the duration of an action up to now</span>.
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="question-header">
+            How long have you lived in this town/city?
+            <div class="icon-toggle"></div>
+        </div>
+        <div class="answer-body">
+            <div class="answer-content">
+                I have lived in this town/city for <span class="highlight-answer">...</span>.
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="question-header">
+            Have you studied English for more than six months?
+            <div class="icon-toggle"></div>
+        </div>
+        <div class="answer-body">
+            <div class="answer-content">
+                Yes, <span class="highlight-answer">I have studied English for more than six months</span>. <br>
+                <em>(or: No, I haven’t studied English for more than six months; I have only studied it for ...)</em>.
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="question-header">
+            Do we also use the present perfect to talk about the result now of a past action?
+            <div class="icon-toggle"></div>
+        </div>
+        <div class="answer-body">
+            <div class="answer-content">
+                Yes, we also use the present perfect to talk about <span class="highlight-answer">the result now of a past action</span>.
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="question-header">
+            Have you eaten too much today?
+            <div class="icon-toggle"></div>
+        </div>
+        <div class="answer-body">
+            <div class="answer-content">
+                Yes, <span class="highlight-answer">I have eaten too much today</span>. <br>
+                <em>(or: No, I haven’t eaten too much today)</em>.
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="question-header">
+            Has everybody come to the lesson today?
+            <div class="icon-toggle"></div>
+        </div>
+        <div class="answer-body">
+            <div class="answer-content">
+                Yes, <span class="highlight-answer">everybody has come to the lesson today</span>. <br>
+                <em>(or: No, not everybody has come to the lesson today)</em>.
+            </div>
+        </div>
+    </div>
+
+    <!-- SECTION: TOO MANY / TOO MUCH / EXCESSIVE -->
+    <div class="vocab-container">
+        <div class="vocab-badge">too many</div>
+        <div class="vocab-badge">too much</div>
+        <div class="vocab-badge">excessive</div>
+    </div>
+
+    <div class="grammar-box">
+        <p><strong>“Too many”</strong> and <strong>“too much”</strong> mean an excessive number or quantity, and therefore not a good thing. We use <strong>“too many”</strong> with countable nouns and <strong>“too much”</strong> with uncountable nouns.</p>
+        <p>For example, we say <strong>“too many sweets”</strong> and <strong>“too much food”</strong>, but we say <strong>“too short”</strong> and <strong>“too quickly”</strong> with adjectives and adverbs.</p>
+        <p>We can also use <strong>“too much”</strong> after a verb: “If I eat too much, I feel bad”.</p>
+    </div>
+
+    <div class="card">
+        <div class="question-header">
+            What do “too many” and “too much” mean?
+            <div class="icon-toggle"></div>
+        </div>
+        <div class="answer-body">
+            <div class="answer-content">
+                “Too many” and “too much” mean <span class="highlight-answer">an excessive number or quantity, and therefore not a good thing</span>.
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="question-header">
+            Do children feel ill if they eat too many sweets?
+            <div class="icon-toggle"></div>
+        </div>
+        <div class="answer-body">
+            <div class="answer-content">
+                Yes, <span class="highlight-answer">children feel ill if they eat too many sweets</span>.
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="question-header">
+            Do you agree there are too many people in the world with too little food to eat?
+            <div class="icon-toggle"></div>
+        </div>
+        <div class="answer-body">
+            <div class="answer-content">
+                Yes, <span class="highlight-answer">I agree there are too many people in the world with too little food to eat</span>. <br>
+                <em>(or: No, I don’t agree there are too many people in the world with too little food to eat)</em>.
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="question-header">
+            Are you too short to touch the ceiling?
+            <div class="icon-toggle"></div>
+        </div>
+        <div class="answer-body">
+            <div class="answer-content">
+                Yes, <span class="highlight-answer">I’m too short to touch the ceiling</span>. <br>
+                <em>(or: No, I’m not too short to touch the ceiling)</em>.
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="question-header">
+            Do you think a millionaire has too much money?
+            <div class="icon-toggle"></div>
+        </div>
+        <div class="answer-body">
+            <div class="answer-content">
+                Yes, <span class="highlight-answer">I think a millionaire has too much money</span>. <br>
+                <em>(or: No, I don’t think a millionaire has too much money)</em>.
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="question-header">
+            If people eat too much, do they feel bad?
+            <div class="icon-toggle"></div>
+        </div>
+        <div class="answer-body">
+            <div class="answer-content">
+                Yes, <span class="highlight-answer">if people eat too much, they feel bad</span>.
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="question-header">
+            If you work too much, do you feel tired all the time?
+            <div class="icon-toggle"></div>
+        </div>
+        <div class="answer-body">
+            <div class="answer-content">
+                Yes, <span class="highlight-answer">if I work too much, I feel tired all the time</span>.
+            </div>
+        </div>
+    </div>
+
+    <!-- SECTION: DICTATION -->
+    <h2>Dictation 29</h2>
+
+    <div class="grammar-box" style="font-style: italic; line-height: 1.8;">
+        We can sit at the corner/ of a square table,/ but we can’t sit at the corner/ of a round one/ because, like a circle,/ a round table has no corners./ When she goes on holiday,/ she sends postcards/ to all her relations./ This method we are using/ is called the Callan Method./ The cinema was completely full./ He doesn’t know/ if he will go to church tomorrow;/ he says/ it depends on the weather./ He’ll text me or email me/ in the morning./ Business, foreign, nature,/ price, bush.
+    </div>
+
+    <!-- SECTION: REVISION -->
+    <h2>Revision Exercise 19 (Lessons 42 – 43)</h2>
+    <div class="revision-box">
+        <ol class="revision-list">
+            <li>Are there any hills around this town/city?</li>
+            <li>Were Britain and America enemies during the Second World War?</li>
+            <li>Are you hungry at the moment?</li>
+            <li>Are there a lot of hungry people in some parts of the world today?</li>
+            <li>Do you think your English is getting better?</li>
+            <li>When you get hungry, what do you do?</li>
+            <li>Do you get (receive) any cards from your friends on your birthday?</li>
+            <li>When children are young, do their parents get (fetch) them from school each day?</li>
+            <li>What are the general meanings of the verb "get"?</li>
+            <li>Do most people die before they're a hundred years old?</li>
+            <li>Are young boys generally physically stronger than men?</li>
+            <li>What do we call the clothes that a soldier wears?</li>
+            <li>Which country do you think has the largest army in the world today?</li>
+            <li>Was Picasso a writer or an artist?</li>
+            <li>Do you always feel in good health?</li>
+            <li>Do people drive their cars in the middle of the road?</li>
+            <li>What's another word for "middle"?</li>
+            <li>Do we say "please" in English at the beginning of a request?</li>
+            <li>Are you Mr Brown or Mr Smith?</li>
+            <li>Are you always willing to help other people?</li>
+        </ol>
+    </div>
+
+    <footer>
+        <p>Prepared for Students | Lesson 52</p>
+    </footer>
+</div>
+
+<script>
+    const cards = document.querySelectorAll('.card');
+    cards.forEach(card => {
+        card.addEventListener('click', () => {
+            card.classList.toggle('active');
+        });
+    });
+</script>
+
+</body>
+</html>
